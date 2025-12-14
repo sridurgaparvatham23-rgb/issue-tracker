@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WOW SaaS Issue Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#0ea5e9;
+  --purple:#8b5cf6;
+  --pink:#ec4899;
+  --green:#22c55e;
+  --yellow:#facc15;
+  --red:#ef4444;
+}
+
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ---------- ANIMATED BACKGROUNDS ---------- */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  animation:move 25s infinite alternate linear;
+}
+@keyframes move{
+  from{transform:scale(1);}
+  to{transform:scale(1.2);}
+}
+
+#bg-public{
+  background:radial-gradient(circle at top,var(--purple),#020617);
+}
+#bg-staff{
+  background:radial-gradient(circle at top,var(--blue),#020617);
+}
+#bg-insights{
+  background:radial-gradient(circle at top,var(--green),#020617);
+}
+
+/* FLOATING SHAPES */
+.shape{
+  position:absolute;
+  width:120px;
+  height:120px;
+  background:rgba(255,255,255,0.1);
+  border-radius:50%;
+  animation:float 18s infinite linear;
+}
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-600px);}
+}
+
+/* HEADER */
+header{
+  padding:25px;
+  font-size:28px;
+  text-align:center;
+  background:linear-gradient(90deg,var(--purple),var(--blue));
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin:20px 0;
+}
+nav button{
+  padding:14px 26px;
+  border-radius:50px;
+  border:0;
+  background:#1e293b;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+nav button:hover{
+  animation:shake 0.3s;
+}
+@keyframes shake{
+  0%{transform:rotate(0);}
+  25%{transform:rotate(2deg);}
+  50%{transform:rotate(-2deg);}
+  75%{transform:rotate(2deg);}
+  100%{transform:rotate(0);}
+}
+nav button.active{background:var(--blue);}
+
+/* SECTIONS */
+section{
+  display:none;
+  padding:40px 20px;
+}
+.card{
+  max-width:1000px;
+  margin:auto;
+  padding:25px;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(20px);
+  border-radius:24px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.7);
+}
+
+/* INPUTS */
+input,textarea,select{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  margin-top:8px;
+}
+
+/* BUTTONS */
+.btn{
+  padding:12px 20px;
+  border-radius:14px;
+  border:0;
+  cursor:pointer;
+  font-weight:600;
+  margin:6px 4px;
+  transition:0.3s;
+}
+.btn:hover{transform:translateY(-4px) scale(1.05);}
+.btn-blue{background:var(--blue);}
+.btn-green{background:var(--green);}
+.btn-red{background:var(--red);}
+.btn-yellow{background:var(--yellow);color:black;}
+.btn-purple{background:var(--purple);}
+
+/* TABLE */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+th,td{
+  padding:14px;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+/* STATUS */
+.status{
+  padding:6px 14px;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:700;
+}
+.open{background:var(--yellow);color:black;}
+.in{background:var(--blue);}
+.resolved{background:var(--green);}
+.escalated{background:var(--red);}
+
+/* INSIGHTS */
+.tiles{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+}
+.tile{
+  flex:1;
+  min-width:200px;
+  background:rgba(255,255,255,0.2);
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+}
+.tile strong{
+  display:block;
+  font-size:30px;
+}
+.progress{
+  background:rgba(255,255,255,0.4);
+  border-radius:20px;
+  margin-top:10px;
+}
+.progress span{
+  display:block;
+  height:14px;
+  background:linear-gradient(90deg,var(--green),var(--blue));
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 WOW SaaS Issue Tracker</header>
+
+<nav>
+  <button class="active" onclick="tab('public')">📝 Report</button>
+  <button onclick="tab('staff')">👨‍💻 Staff</button>
+  <button onclick="tab('insights')">📊 Insights</button>
+</nav>
+
+<!-- BACKGROUNDS -->
+<div class="bg" id="bg-public"></div>
+<div class="bg" id="bg-staff" style="display:none"></div>
+<div class="bg" id="bg-insights" style="display:none"></div>
+
+<!-- FLOATING SHAPES -->
+<div class="shape" style="left:10%;top:90%"></div>
+<div class="shape" style="left:70%;top:95%"></div>
+
+<!-- PUBLIC -->
+<section id="public" style="display:block">
+  <div class="card">
+    <h2>Submit an Issue</h2>
+    <input id="title" placeholder="Issue title">
+    <textarea id="desc" placeholder="Describe the issue"></textarea>
+    <select id="sev">
+      <option>Low</option><option>Medium</option>
+      <option>High</option><option>Critical</option>
+    </select>
+    <button class="btn btn-purple" onclick="submit()">🚀 Submit</button>
+    <p id="msg"></p>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section id="staff">
+  <div class="card">
+    <h2>Staff Dashboard</h2>
+    <div id="staffData">Loading…</div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights">
+  <div class="card">
+    <h2>Insights Control Panel</h2>
+
+    <!-- EXTRA INSIGHT BUTTONS -->
+    <button class="btn btn-blue" onclick="filter('all')">All</button>
+    <button class="btn btn-yellow" onclick="filter('Open')">Open</button>
+    <button class="btn btn-blue" onclick="filter('In Progress')">In Progress</button>
+    <button class="btn btn-green" onclick="filter('Resolved')">Resolved</button>
+    <button class="btn btn-red" onclick="filter('Escalated')">Escalated</button>
+
+    <button class="btn btn-purple" onclick="refresh()">🔄 Refresh</button>
+
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyDT53Hxm7MYpgZtWxotaCqm9wFsWWa5tdk",
+  projectId:"issue-tracker-decc0"
+});
+const db=firebase.firestore();
+let cache=[];
+
+/* TAB SWITCH */
+function tab(id){
+  document.querySelectorAll("section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+  document.querySelectorAll(".bg").forEach(b=>b.style.display="none");
+  document.getElementById("bg-"+id).style.display="block";
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  event.target.classList.add("active");
+}
+
+/* SUBMIT */
+function submit(){
+  if(!title.value||!desc.value){msg.textContent="Fill all fields";return;}
+  db.collection("issues").add({
+    title:title.value,
+    desc:desc.value,
+    sev:sev.value,
+    status:"Open",
+    created:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  msg.textContent="✅ Issue submitted!";
+  title.value=desc.value="";
+}
+
+/* STAFF */
+db.collection("issues").orderBy("created","desc").onSnapshot(s=>{
+  cache=[];
+  let h=`<table><tr><th>Issue</th><th>Severity</th><th>Status</th><th>Actions</th></tr>`;
+  s.forEach(d=>{
+    const i=d.data(); cache.push(i);
+    h+=`
+      <tr>
+        <td><b>${i.title}</b><br>${i.desc}</td>
+        <td>${i.sev}</td>
+        <td><span class="status ${i.status.toLowerCase().split(' ')[0]}">${i.status}</span></td>
+        <td>
+          <button class="btn btn-blue" onclick="upd('${d.id}','In Progress')">▶</button>
+          <button class="btn btn-green" onclick="upd('${d.id}','Resolved')">✔</button>
+          <button class="btn btn-red" onclick="upd('${d.id}','Escalated')">🔥</button>
+        </td>
+      </tr>`;
+  });
+  staffData.innerHTML=h+"</table>";
+});
+
+/* UPDATE */
+function upd(id,s){
+  db.collection("issues").doc(id).update({status:s});
+}
+
+/* INSIGHTS */
+function render(data){
+  let total=data.length,
+      resolved=data.filter(i=>i.status==="Resolved").length,
+      rate=total?Math.round(resolved/total*100):0;
+
+  tiles.innerHTML=`
+    <div class="tile">Total<strong>${total}</strong></div>
+    <div class="tile">Resolved<strong>${resolved}</strong></div>
+    <div class="tile">Success Rate<strong>${rate}%</strong>
+      <div class="progress"><span style="width:${rate}%"></span></div>
+    </div>`;
+}
+
+db.collection("issues").onSnapshot(s=>{
+  cache=[];
+  s.forEach(d=>cache.push(d.data()));
+  render(cache);
+});
+
+function filter(status){
+  if(status==="all") render(cache);
+  else render(cache.filter(i=>i.status===status));
+}
+
+function refresh(){ render(cache); }
+</script>
+
+</body>
+</html>
